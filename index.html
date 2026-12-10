@@ -13,7 +13,7 @@
     font-family:Mulish,system-ui,sans-serif;cursor:none}
   main{position:fixed;inset:0;display:grid;grid-template-columns:1fr 36%;grid-template-rows:100%}
   #foto{position:relative;overflow:hidden;background:#111}
-  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity 1s}
   #foto img.on{opacity:1}
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
@@ -36,6 +36,7 @@
   /* ledwall verticale: foto sopra, scheda sotto */
   @media (max-aspect-ratio:1/1){
     main{grid-template-columns:100%;grid-template-rows:52% 48%}
+    #logo{align-self:center;max-width:100%;object-position:center}
   }
 </style>
 </head>
