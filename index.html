@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KIAMA Immobiliare · Ledwall</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--blu:#849fad;--scuro:#222;--chiaro:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--scuro);
+    font-family:Mulish,system-ui,sans-serif;cursor:none}
+  main{position:fixed;inset:0;display:grid;grid-template-columns:1fr 36%;grid-template-rows:100%}
+  #foto{position:relative;overflow:hidden;background:#111}
+  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+  #foto img.on{opacity:1}
+  #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
+    font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
+  aside{container-type:size;background:var(--chiaro);min-width:0;min-height:0}
+  .scheda{height:100%;display:flex;flex-direction:column;padding:6cqmin;gap:2.5cqh}
+  #logo{height:11cqh;max-width:70%;object-fit:contain;object-position:left;align-self:flex-start}
+  .testi{margin:auto 0;display:flex;flex-direction:column;gap:2cqh}
+  h1{font-size:min(8.5cqw,6.4cqh);line-height:1.1;font-weight:800}
+  #zona{font-size:min(5cqw,3.4cqh);color:#666}
+  #prezzo{font-size:min(14cqw,10cqh);font-weight:800;color:var(--blu);line-height:1;white-space:nowrap}
+  #dati{display:flex;gap:6cqw;border-top:.4cqmin solid #e4e4e4;padding-top:2cqh}
+  #dati div{font-size:min(4.2cqw,2.8cqh);color:#666}
+  #dati b{display:block;font-size:min(9cqw,6cqh);color:var(--scuro)}
+  .qr{display:flex;align-items:flex-end;gap:5cqw}
+  #qr{width:min(40cqw,27cqh);aspect-ratio:1;flex:none}
+  #qr svg{width:100%;height:100%;display:block}
+  .qr p{font-size:min(5.4cqw,3.6cqh);font-weight:600;line-height:1.25}
+  .qr small{display:block;margin-top:1cqh;font-size:.7em;font-weight:400;color:#666}
+  #barra{position:fixed;left:0;bottom:0;height:.9vmin;width:0;background:var(--blu);z-index:3}
+  /* ledwall verticale: foto sopra, scheda sotto */
+  @media (max-aspect-ratio:1/1){
+    main{grid-template-columns:100%;grid-template-rows:52% 48%}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="foto"><div id="stato" hidden></div></div>
+  <aside><div class="scheda">
+    <img id="logo" src="https://www.kiamaimmobiliare.com/img/logo_col.png" alt="KIAMA Immobiliare">
+    <div class="testi">
+      <h1 id="titolo">Caricamento…</h1>
+      <p id="zona"></p>
+      <div id="prezzo"></div>
+      <div id="dati"></div>
+    </div>
+    <div class="qr">
+      <div id="qr"></div>
+      <p>Inquadra per saperne di più<small id="codice"></small></p>
+    </div>
+  </div></aside>
+</main>
+<div id="barra"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+// ?secondi=15  durata di ogni immobile     ?ordine=casuale  mescola la lista
+const opzioni = new URLSearchParams(location.search);
+const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 12);
+const $ = id => document.getElementById(id);
+let lista = [], indice = 0, timerFoto;
+
+async function leggi(){
+  try{
+    const r = await fetch('data/immobili.json?t=' + Date.now(), {cache:'no-store'});
+    const nuova = await r.json();
+    if(!nuova.length) return;
+    if(opzioni.get('ordine') === 'casuale') nuova.sort(() => Math.random() - .5);
+    lista = nuova;
+  }catch(e){ console.warn('Lettura non riuscita, tengo la lista attuale', e); }
+}
+
+function carica(src){
+  return new Promise(ok => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ok(null);
+    setTimeout(() => ok(null), 8000);
+    img.src = src;
+  });
+}
+
+function mostraFoto(img){
+  const box = $('foto'), vecchie = [...box.querySelectorAll('img')];
+  box.appendChild(img);
+  img.offsetWidth;
+  img.classList.add('on');
+  setTimeout(() => vecchie.forEach(v => v.remove()), 1100);
+}
+
+function scrivi(x){
+  $('titolo').textContent = x.titolo;
+  $('zona').textContent = x.zona;
+  $('prezzo').textContent = x.prezzo;
+  $('codice').textContent = x.codice;
+  $('stato').textContent = x.stato;
+  $('stato').hidden = !x.stato;
+  $('dati').replaceChildren(...[[x.mq,'mq'],[x.camere,'camere'],[x.bagni,'bagni']]
+    .filter(([v]) => v && v !== '0')
+    .map(([v,nome]) => {
+      const d = document.createElement('div'), b = document.createElement('b');
+      b.textContent = v; d.append(b, nome); return d;
+    }));
+  if(window.qrcode){
+    const q = qrcode(0, 'M'); q.addData(x.url); q.make();
+    $('qr').innerHTML = q.createSvgTag({scalable:true, margin:0});
+  }
+}
+
+async function avanti(){
+  if(!lista.length){ await leggi(); if(!lista.length){ setTimeout(avanti, 10000); return; } }
+  if(indice >= lista.length){ indice = 0; await leggi(); }
+  const x = lista[indice++];
+  const foto = (await Promise.all(x.foto.map(carica))).filter(Boolean);
+  if(!foto.length){ setTimeout(avanti, 2000); return; }   // foto non raggiungibili: passa oltre
+  scrivi(x);
+  mostraFoto(foto[0]);
+  let n = 0;
+  clearInterval(timerFoto);
+  if(foto.length > 1)
+    timerFoto = setInterval(() => { if(++n < foto.length) mostraFoto(foto[n]); }, SECONDI * 1000 / foto.length);
+  $('barra').animate([{width:'0'},{width:'100%'}], {duration:SECONDI * 1000, fill:'forwards'});
+  setTimeout(avanti, SECONDI * 1000);
+}
+
+// Doppio clic = schermo intero
+addEventListener('dblclick', () => document.documentElement.requestFullscreen());
+avanti();
+</script>
+</body>
+</html>
