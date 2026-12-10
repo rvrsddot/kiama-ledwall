@@ -6,7 +6,7 @@ from pathlib import Path
 
 SITO = "https://www.kiamaimmobiliare.com"
 ELENCO = SITO + "/immobili-in-vendita/"
-MAX_FOTO = 4
+MAX_FOTO = 6
 OUT = Path(__file__).parent / "data" / "immobili.json"
 
 web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))

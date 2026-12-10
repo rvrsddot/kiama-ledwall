@@ -13,7 +13,7 @@
     font-family:Mulish,system-ui,sans-serif;cursor:none}
   main{position:fixed;inset:0;display:grid;grid-template-columns:1fr 36%;grid-template-rows:100%}
   #foto{position:relative;overflow:hidden;background:#111}
-  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity 1s}
+  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .3s}
   #foto img.on{opacity:1}
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
@@ -89,7 +89,7 @@
 const opzioni = new URLSearchParams(location.search);
 const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 7);
 const $ = id => document.getElementById(id);
-let lista = [], indice = 0, timerFoto;
+let lista = [], indice = 0, timerFoto, prossime = {};
 
 async function leggi(){
   try{
@@ -111,12 +111,14 @@ function carica(src){
   });
 }
 
+const scaricaFoto = x => Promise.all(x.foto.map(carica));
+
 function mostraFoto(img){
   const box = $('foto'), vecchie = [...box.querySelectorAll('img')];
   box.appendChild(img);
   img.offsetWidth;
   img.classList.add('on');
-  setTimeout(() => vecchie.forEach(v => v.remove()), 1100);
+  setTimeout(() => vecchie.forEach(v => v.remove()), 350);
 }
 
 function scrivi(x){
@@ -155,7 +157,10 @@ async function avanti(){
   if(!lista.length){ await leggi(); if(!lista.length){ setTimeout(avanti, 10000); return; } }
   if(indice >= lista.length){ indice = 0; await leggi(); }
   const x = lista[indice++];
-  const foto = (await Promise.all(x.foto.map(carica))).filter(Boolean);
+  const foto = (await (prossime[x.url] || scaricaFoto(x))).filter(Boolean);
+  // le foto dell'immobile dopo si scaricano mentre questo è a video
+  const dopo = lista[indice % lista.length];
+  prossime = {[dopo.url]: scaricaFoto(dopo)};
   if(!foto.length){ setTimeout(avanti, 2000); return; }   // foto non raggiungibili: passa oltre
   scrivi(x);
   mostraFoto(foto[0]);
