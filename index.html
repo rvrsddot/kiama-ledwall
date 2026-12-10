@@ -13,7 +13,7 @@
     font-family:Mulish,system-ui,sans-serif;cursor:none}
   main{position:fixed;inset:0;display:grid;grid-template-columns:1fr 36%;grid-template-rows:100%}
   #foto{position:relative;overflow:hidden;background:#111}
-  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .3s}
+  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .6s}
   #foto img.on{opacity:1}
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
@@ -111,14 +111,14 @@ function carica(src){
   });
 }
 
-const scaricaFoto = x => Promise.all(x.foto.map(carica));
+const scaricaFoto = x => Promise.all(x.foto.slice(0, 3).map(carica));
 
 function mostraFoto(img){
   const box = $('foto'), vecchie = [...box.querySelectorAll('img')];
   box.appendChild(img);
   img.offsetWidth;
   img.classList.add('on');
-  setTimeout(() => vecchie.forEach(v => v.remove()), 350);
+  setTimeout(() => vecchie.forEach(v => v.remove()), 650);
 }
 
 function scrivi(x){
