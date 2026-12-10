@@ -20,8 +20,10 @@
   aside{container-type:size;background:var(--chiaro);min-width:0;min-height:0}
   .scheda{height:100%;display:flex;flex-direction:column;padding:4cqh 6cqw;gap:2cqh}
   .scheda > *{flex-shrink:0}
-  #logo{height:9cqh;max-width:70%;object-fit:contain;object-position:left;align-self:flex-start}
+  #logo{height:9cqh;max-width:100%;object-fit:contain;object-position:center;align-self:center}
   .testi{margin-top:auto;display:flex;flex-direction:column;gap:1.5cqh}
+  h1,#zona{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #zona{-webkit-line-clamp:1}
   .sotto{margin-bottom:auto;display:flex;flex-direction:column;gap:2cqh}
   #extra{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1cqh 4cqw}
   #extra li{font-size:min(3.8cqw,2.2cqh);font-weight:600;line-height:1.2;min-width:0;overflow-wrap:anywhere}
@@ -41,7 +43,6 @@
   /* ledwall verticale: foto sopra, scheda sotto */
   @media (max-aspect-ratio:1/1){
     main{grid-template-columns:100%;grid-template-rows:52% 48%}
-    #logo{align-self:center;max-width:100%;object-position:center}
     /* in verticale: dati e QR a sinistra, caratteristiche a destra */
     .scheda{gap:1.5cqh;padding:3cqh 5cqw}
     #logo{height:11cqh}
@@ -86,7 +87,7 @@
 <script>
 // ?secondi=15  durata di ogni immobile     ?ordine=casuale  mescola la lista
 const opzioni = new URLSearchParams(location.search);
-const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 12);
+const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 7);
 const $ = id => document.getElementById(id);
 let lista = [], indice = 0, timerFoto;
 
