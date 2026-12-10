@@ -13,7 +13,7 @@
     font-family:Mulish,system-ui,sans-serif;cursor:none}
   main{position:fixed;inset:0;display:grid;grid-template-columns:1fr 36%;grid-template-rows:100%}
   #foto{position:relative;overflow:hidden;background:#111}
-  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity 1s}
+  #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .5s}
   #foto img.on{opacity:1}
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
@@ -87,7 +87,7 @@
 <script>
 // ?secondi=15  durata di ogni immobile     ?ordine=casuale  mescola la lista
 const opzioni = new URLSearchParams(location.search);
-const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 12);
+const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 8);
 const $ = id => document.getElementById(id);
 let lista = [], indice = 0, timerFoto, prossime = {};
 
@@ -118,7 +118,7 @@ function mostraFoto(img){
   box.appendChild(img);
   img.offsetWidth;
   img.classList.add('on');
-  setTimeout(() => vecchie.forEach(v => v.remove()), 1100);
+  setTimeout(() => vecchie.forEach(v => v.remove()), 550);
 }
 
 function scrivi(x){
