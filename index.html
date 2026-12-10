@@ -87,7 +87,7 @@
 <script>
 // ?secondi=15  durata di ogni immobile     ?ordine=casuale  mescola la lista
 const opzioni = new URLSearchParams(location.search);
-const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 8);
+const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 18);
 const $ = id => document.getElementById(id);
 let lista = [], indice = 0, timerFoto, prossime = {};
 
@@ -111,7 +111,7 @@ function carica(src){
   });
 }
 
-const scaricaFoto = x => Promise.all(x.foto.slice(0, 3).map(carica));
+const scaricaFoto = x => Promise.all(x.foto.slice(0, 6).map(carica));
 
 function mostraFoto(img){
   const box = $('foto'), vecchie = [...box.querySelectorAll('img')];

@@ -8,7 +8,7 @@ Aprire il link di GitHub Pages in Chrome e fare doppio clic per lo schermo inter
 
 | Opzione | Effetto |
 |---|---|
-| `?secondi=20` | ogni immobile resta 20 secondi (predefinito 8) |
+| `?secondi=20` | ogni immobile resta 20 secondi (predefinito 18: sei foto da 3 secondi) |
 | `?ordine=casuale` | ordine mescolato |
 
 ## Aggiornamento
