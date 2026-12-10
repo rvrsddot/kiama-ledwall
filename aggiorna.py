@@ -45,6 +45,23 @@ def elenco_link():
     return link, totale
 
 
+# in ordine di importanza: sul ledwall ne entrano solo le prime
+CARATTERISTICHE = [
+    "Mq edificabili", "Possibili realizzazioni", "Locali", "Piano", "Stato conservazione", "Stato attuale",
+    "Posizione", "Anno di costruzione", "Riscaldamento", "Giardino", "Terrazzo", "Terrazza", "Balconi",
+    "Posto auto", "Box", "Ascensore", "Cucina", "Arredato", "Esposizione", "Infissi",
+]
+
+
+def caratteristiche(pagina):
+    voci = {}
+    for pezzo in re.findall(r'<div\s+class="col-12 col-md-6 col-lg-4"><span>(.*?)</span>\s*</div>', pagina, re.S):
+        nome, due_punti, valore = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", pezzo)).split()).partition(":")
+        if due_punti and valore.strip():
+            voci[nome.strip()] = valore.strip()
+    return voci
+
+
 def scheda(url):
     p = scarica(url)
     info = p[p.find('class="row m-0 main"'):]
@@ -53,6 +70,7 @@ def scheda(url):
     foto = re.findall(r'<source srcset="(https://cdn3\.gestim\.biz/[^"]+)"', p)
     if not foto:
         foto = re.findall(r'property="og:image" content="([^"]+)"', p)
+    voci = caratteristiche(p)
     return {
         "url": url,
         "codice": testo(r"<h6>\s*(Cod\.[^<]*)</h6>", info),
@@ -64,6 +82,7 @@ def scheda(url):
         "camere": numero("Camere"),
         "bagni": numero("Bagni"),
         "foto": list(dict.fromkeys(foto))[:MAX_FOTO],
+        "caratteristiche": [[n, voci[n]] for n in CARATTERISTICHE if n in voci],
     }
 
 

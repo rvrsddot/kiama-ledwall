@@ -18,25 +18,45 @@
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
   aside{container-type:size;background:var(--chiaro);min-width:0;min-height:0}
-  .scheda{height:100%;display:flex;flex-direction:column;padding:6cqmin;gap:2.5cqh}
-  #logo{height:11cqh;max-width:70%;object-fit:contain;object-position:left;align-self:flex-start}
-  .testi{margin:auto 0;display:flex;flex-direction:column;gap:2cqh}
-  h1{font-size:min(8.5cqw,6.4cqh);line-height:1.1;font-weight:800}
-  #zona{font-size:min(5cqw,3.4cqh);color:#666}
-  #prezzo{font-size:min(14cqw,10cqh);font-weight:800;color:var(--blu);line-height:1;white-space:nowrap}
-  #dati{display:flex;gap:6cqw;border-top:.4cqmin solid #e4e4e4;padding-top:2cqh}
-  #dati div{font-size:min(4.2cqw,2.8cqh);color:#666}
-  #dati b{display:block;font-size:min(9cqw,6cqh);color:var(--scuro)}
+  .scheda{height:100%;display:flex;flex-direction:column;padding:4cqh 6cqw;gap:2cqh}
+  .scheda > *{flex-shrink:0}
+  #logo{height:9cqh;max-width:70%;object-fit:contain;object-position:left;align-self:flex-start}
+  .testi{margin-top:auto;display:flex;flex-direction:column;gap:1.5cqh}
+  .sotto{margin-bottom:auto;display:flex;flex-direction:column;gap:2cqh}
+  #extra{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1cqh 4cqw}
+  #extra li{font-size:min(3.8cqw,2.2cqh);font-weight:600;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+  #extra span{display:block;font-size:.75em;font-weight:400;color:#777}
+  h1{font-size:min(8cqw,5cqh);line-height:1.1;font-weight:800}
+  #zona{font-size:min(4.6cqw,2.8cqh);color:#666}
+  #prezzo{font-size:min(13cqw,8cqh);font-weight:800;color:var(--blu);line-height:1;white-space:nowrap}
+  #dati{display:flex;flex:none;gap:6cqw;border-top:.4cqmin solid #e4e4e4;padding-top:2cqh}
+  #dati div{font-size:min(4cqw,2.4cqh);color:#666}
+  #dati b{display:block;font-size:min(8cqw,4.6cqh);color:var(--scuro)}
   .qr{display:flex;align-items:flex-end;gap:5cqw}
-  #qr{width:min(40cqw,27cqh);aspect-ratio:1;flex:none}
+  #qr{width:min(32cqw,20cqh);aspect-ratio:1;flex:none}
   #qr svg{width:100%;height:100%;display:block}
-  .qr p{font-size:min(5.4cqw,3.6cqh);font-weight:600;line-height:1.25}
+  .qr p{font-size:min(5cqw,3cqh);font-weight:600;line-height:1.25}
   .qr small{display:block;margin-top:1cqh;font-size:.7em;font-weight:400;color:#666}
   #barra{position:fixed;left:0;bottom:0;height:.9vmin;width:0;background:var(--blu);z-index:3}
   /* ledwall verticale: foto sopra, scheda sotto */
   @media (max-aspect-ratio:1/1){
     main{grid-template-columns:100%;grid-template-rows:52% 48%}
     #logo{align-self:center;max-width:100%;object-position:center}
+    /* in verticale: dati e QR a sinistra, caratteristiche a destra */
+    .scheda{gap:1.5cqh;padding:3cqh 5cqw}
+    #logo{height:11cqh}
+    .sotto{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"dati extra" "qr extra";gap:2cqh 5cqw;align-content:start}
+    #dati{grid-area:dati;gap:4cqw}
+    #extra{grid-area:extra;align-content:start;gap:1cqh 3cqw;border-left:.4cqmin solid #e4e4e4;padding-left:4cqw}
+    #extra li{font-size:min(3cqw,3.1cqh)}
+    .qr{grid-area:qr;align-items:flex-end;gap:2cqw}
+    #qr{width:min(25cqw,28cqh)}
+    .qr p{font-size:min(3.2cqw,3.6cqh)}
+    h1{font-size:min(6.5cqw,7cqh)}
+    #zona{font-size:min(4cqw,4cqh)}
+    #prezzo{font-size:min(10cqw,10cqh)}
+    #dati b{font-size:min(7cqw,7cqh)}
+    #dati div{font-size:min(3.4cqw,3.4cqh)}
   }
 </style>
 </head>
@@ -49,11 +69,14 @@
       <h1 id="titolo">Caricamento…</h1>
       <p id="zona"></p>
       <div id="prezzo"></div>
-      <div id="dati"></div>
     </div>
-    <div class="qr">
-      <div id="qr"></div>
-      <p>Inquadra per saperne di più<small id="codice"></small></p>
+    <div class="sotto">
+      <div id="dati"></div>
+      <ul id="extra"></ul>
+      <div class="qr">
+        <div id="qr"></div>
+        <p>Inquadra per saperne di più<small id="codice"></small></p>
+      </div>
     </div>
   </div></aside>
 </main>
@@ -108,10 +131,23 @@ function scrivi(x){
       const d = document.createElement('div'), b = document.createElement('b');
       b.textContent = v; d.append(b, nome); return d;
     }));
+  $('extra').replaceChildren(...(x.caratteristiche || []).slice(0, 8).map(([nome,valore]) => {
+    const li = document.createElement('li'), s = document.createElement('span');
+    s.textContent = nome;
+    li.append(s, /^presente$/i.test(valore) ? 'Sì' : valore.toLowerCase().replace(/^./, c => c.toUpperCase()));
+    return li;
+  }));
   if(window.qrcode){
     const q = qrcode(0, 'M'); q.addData(x.url); q.make();
     $('qr').innerHTML = q.createSvgTag({scalable:true, margin:0});
   }
+  adatta();
+}
+
+// se la scheda esce dallo schermo, toglie le caratteristiche meno importanti
+function adatta(){
+  const s = document.querySelector('.scheda');
+  while(s.scrollHeight > s.clientHeight && $('extra').lastElementChild) $('extra').lastElementChild.remove();
 }
 
 async function avanti(){
