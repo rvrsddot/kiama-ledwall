@@ -40,6 +40,12 @@
   .qr p{font-size:min(5cqw,3cqh);font-weight:600;line-height:1.25}
   .qr small{display:block;margin-top:1cqh;font-size:.7em;font-weight:400;color:#666}
   #barra{position:fixed;left:0;bottom:0;height:.9vmin;width:0;background:var(--blu);z-index:3}
+  #stacco{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#fff;
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  #stacco.on{opacity:1;visibility:visible}
+  #stacco img{width:min(70vw,90vh);height:auto}
+  #stacco.on img{animation:entra 2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes entra{0%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
   /* ledwall verticale: foto sopra, scheda sotto */
   @media (max-aspect-ratio:1/1){
     main{grid-template-columns:100%;grid-template-rows:52% 48%}
@@ -82,21 +88,22 @@
   </div></aside>
 </main>
 <div id="barra"></div>
+<div id="stacco"><img src="https://www.kiamaimmobiliare.com/img/logo_col.png" alt="KIAMA Immobiliare"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
-// ?secondi=15  durata di ogni immobile     ?ordine=casuale  mescola la lista
+// ?secondi=18  durata di ogni annuncio (le foto se la dividono)
 const opzioni = new URLSearchParams(location.search);
 const SECONDI = Math.max(4, Number(opzioni.get('secondi')) || 18);
 const $ = id => document.getElementById(id);
-let lista = [], indice = 0, timerFoto, prossime = {};
+let lista = [], coda = [], prossime = {};
+const mescola = a => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 async function leggi(){
   try{
     const r = await fetch('data/immobili.json?t=' + Date.now(), {cache:'no-store'});
     const nuova = await r.json();
     if(!nuova.length) return;
-    if(opzioni.get('ordine') === 'casuale') nuova.sort(() => Math.random() - .5);
     lista = nuova;
   }catch(e){ console.warn('Lettura non riuscita, tengo la lista attuale', e); }
 }
@@ -106,12 +113,16 @@ function carica(src){
     const img = new Image();
     img.onload = () => ok(img);
     img.onerror = () => ok(null);
-    setTimeout(() => ok(null), 8000);
+    setTimeout(() => ok(null), 30000);
     img.src = src;
   });
 }
 
-const scaricaFoto = x => Promise.all(x.foto.slice(0, 6).map(carica));
+// sul telefono bastano le foto piccole del sito (650 px): arrivano molto prima
+const piccolo = Math.min(innerWidth, innerHeight) < 600;
+const scaricaFoto = x => mescola(x.foto.slice(0, 6)).map(src =>
+  carica(piccolo ? src.replace('/foto/', '/foto/thumb/') : src).then(img => img || carica(src)));
+const aspetta = ms => new Promise(ok => setTimeout(ok, ms));
 
 function mostraFoto(img){
   const box = $('foto'), vecchie = [...box.querySelectorAll('img')];
@@ -153,23 +164,40 @@ function adatta(){
   while(s.scrollHeight > s.clientHeight && $('extra').lastElementChild) $('extra').lastElementChild.remove();
 }
 
+// quando la coda finisce comincia un giro nuovo: dati riletti e ordine rimescolato
+async function rifornisci(){
+  if(coda.length) return;
+  await leggi();
+  const ultimo = $('codice').textContent;
+  coda = mescola(lista);
+  if(coda.length > 1 && coda[0].codice === ultimo) coda.push(coda.shift());
+}
+
 async function avanti(){
-  if(!lista.length){ await leggi(); if(!lista.length){ setTimeout(avanti, 10000); return; } }
-  if(indice >= lista.length){ indice = 0; await leggi(); }
-  const x = lista[indice++];
-  const foto = (await (prossime[x.url] || scaricaFoto(x))).filter(Boolean);
-  // le foto dell'immobile dopo si scaricano mentre questo è a video
-  const dopo = lista[indice % lista.length];
-  prossime = {[dopo.url]: scaricaFoto(dopo)};
-  if(!foto.length){ setTimeout(avanti, 2000); return; }   // foto non raggiungibili: passa oltre
-  scrivi(x);
-  mostraFoto(foto[0]);
-  let n = 0;
-  clearInterval(timerFoto);
-  if(foto.length > 1)
-    timerFoto = setInterval(() => { if(++n < foto.length) mostraFoto(foto[n]); }, SECONDI * 1000 / foto.length);
-  $('barra').animate([{width:'0'},{width:'100%'}], {duration:SECONDI * 1000, fill:'forwards'});
-  setTimeout(avanti, SECONDI * 1000);
+  await rifornisci();
+  if(!coda.length){ setTimeout(avanti, 10000); return; }
+  const x = coda.shift();
+  const foto = prossime[x.url] || scaricaFoto(x);
+  // le foto dell'annuncio dopo si scaricano mentre questo è a video
+  await rifornisci();
+  prossime = {[coda[0].url]: scaricaFoto(coda[0])};
+
+  const durata = SECONDI * 1000 / foto.length;
+  let mostrate = 0;
+  for(let i = 0; i < foto.length; i++){
+    const img = await foto[i];          // si aspetta la foto, non si salta
+    if(!img) continue;                  // salta solo se non esiste proprio
+    if(!mostrate++){ scrivi(x); $('stacco').classList.remove('on'); }
+    mostraFoto(img);
+    $('barra').animate([{width: i / foto.length * 100 + '%'}, {width: (i + 1) / foto.length * 100 + '%'}],
+      {duration: durata, fill: 'forwards'});
+    await aspetta(durata);
+  }
+  if(mostrate){                         // stacco con il logo tra un annuncio e l'altro
+    $('stacco').classList.add('on');
+    await aspetta(2000);
+  } else await aspetta(2000);           // foto non raggiungibili: passa oltre
+  avanti();
 }
 
 // Doppio clic = schermo intero
