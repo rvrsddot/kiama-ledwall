@@ -10,7 +10,7 @@ Aprire il link di GitHub Pages in Chrome e fare doppio clic per lo schermo inter
 |---|---|
 | `?secondi=20` | ogni immobile resta 20 secondi (predefinito 18: sei foto da 3 secondi) |
 
-A ogni giro l'ordine degli annunci e delle foto cambia. Tra un annuncio e l'altro compare il logo per 2 secondi.
+A ogni giro l'ordine degli annunci e delle foto cambia. Finito il giro di tutti gli annunci compare il logo per 2 secondi.
 
 ## Aggiornamento
 `aggiorna.py` legge il sito e riscrive `data/immobili.json`. GitHub lo esegue da solo quattro volte al giorno

@@ -40,10 +40,10 @@
   .qr p{font-size:min(3.6cqw,2.1cqh);font-weight:600;line-height:1.25}
   .qr small{display:block;margin-top:1cqh;font-size:.7em;font-weight:400;color:#666}
   #barra{position:fixed;left:0;bottom:0;height:.9vmin;width:0;background:var(--blu);z-index:3}
-  #stacco{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#fff;
+  #stacco{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--blu);
     opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
   #stacco.on{opacity:1;visibility:visible}
-  #stacco img{width:min(70vw,90vh);height:auto}
+  #stacco img{width:min(70vw,90vh);height:auto;filter:brightness(0) invert(1)}
   #stacco.on img{animation:entra 2s cubic-bezier(.2,.7,.2,1) both}
   @keyframes entra{0%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
   /* ledwall verticale: foto sopra, scheda sotto */
@@ -177,6 +177,7 @@ async function avanti(){
   await rifornisci();
   if(!coda.length){ setTimeout(avanti, 10000); return; }
   const x = coda.shift();
+  const ultimo = !coda.length;          // ultimo annuncio del giro
   const foto = prossime[x.url] || scaricaFoto(x);
   // le foto dell'annuncio dopo si scaricano mentre questo è a video
   await rifornisci();
@@ -193,10 +194,10 @@ async function avanti(){
       {duration: durata, fill: 'forwards'});
     await aspetta(durata);
   }
-  if(mostrate){                         // stacco con il logo tra un annuncio e l'altro
+  if(ultimo){                           // giro finito: 2 secondi di logo
     $('stacco').classList.add('on');
     await aspetta(2000);
-  } else await aspetta(2000);           // foto non raggiungibili: passa oltre
+  } else if(!mostrate) await aspetta(2000);   // foto non raggiungibili: passa oltre
   avanti();
 }
 
