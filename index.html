@@ -20,7 +20,7 @@
   #stato{position:absolute;left:0;bottom:4vh;z-index:2;background:var(--blu);color:var(--chiaro);
     font-weight:800;font-size:3.6vmin;padding:1.4vmin 3vmin;text-transform:uppercase}
   aside{container-type:size;background:var(--chiaro);min-width:0;min-height:0}
-  .scheda{height:100%;display:flex;flex-direction:column;padding:calc(4*var(--cqh)) calc(6*var(--cqw));gap:calc(2*var(--cqh))}
+  .scheda{height:100%;display:flex;flex-direction:column;padding:calc(4*var(--cqh)) calc(6*var(--cqw));padding-bottom:5vh;gap:calc(2*var(--cqh))}
   .scheda > *{flex-shrink:0}
   #logo{height:calc(9*var(--cqh));max-width:100%;object-fit:contain;object-position:center;align-self:center}
   .testi{margin-top:auto;display:flex;flex-direction:column;gap:calc(1.5*var(--cqh))}
@@ -53,7 +53,7 @@
     :root{--cqw:1vw;--cqh:.48vh;--cqmin:.48vh}
     main{grid-template-columns:100%;grid-template-rows:52% 48%}
     /* in verticale: dati e QR a sinistra, caratteristiche a destra */
-    .scheda{gap:calc(1.5*var(--cqh));padding:calc(3*var(--cqh)) calc(5*var(--cqw))}
+    .scheda{gap:calc(1.5*var(--cqh));padding:calc(3*var(--cqh)) calc(5*var(--cqw)) 5vh}
     #logo{height:calc(11*var(--cqh))}
     .sotto{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"dati extra" "qr extra";gap:calc(2*var(--cqh)) calc(5*var(--cqw));align-content:start}
     #dati{grid-area:dati;gap:calc(4*var(--cqw))}
