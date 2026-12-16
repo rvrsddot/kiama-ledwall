@@ -1625,6 +1625,140 @@
   ]
  },
  {
+  "url": "https://www.kiamaimmobiliare.com/i-11-vendita-appartamento-teramo-putignano/",
+  "codice": "Cod. M6",
+  "titolo": "Appartamento in vendita a Teramo",
+  "zona": "Putignano - via giorgio perlasca, 6",
+  "stato": "",
+  "prezzo": "€ 165.000",
+  "mq": "143",
+  "camere": "4",
+  "bagni": "2",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213933-29.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213601-15.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213546-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213539-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213544-4.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/20260616213603-16.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "7"
+   ],
+   [
+    "Piano",
+    "1"
+   ],
+   [
+    "Stato conservazione",
+    "Ottimo"
+   ],
+   [
+    "Stato attuale",
+    "Libero al rogito"
+   ],
+   [
+    "Posizione",
+    "Semicentrale"
+   ],
+   [
+    "Anno di costruzione",
+    "1995"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Terrazzo",
+    "Presente"
+   ],
+   [
+    "Balconi",
+    "Presente"
+   ],
+   [
+    "Posto auto",
+    "Coperto"
+   ],
+   [
+    "Box",
+    "Singolo"
+   ],
+   [
+    "Cucina",
+    "Abitabile"
+   ],
+   [
+    "Esposizione",
+    "est-ovest-nord"
+   ],
+   [
+    "Infissi",
+    "legno doppio-vetro"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.kiamaimmobiliare.com/i-71-vendita-casa-singola-colledara-bascianella/",
+  "codice": "Cod. FB28",
+  "titolo": "Casa singola in vendita a Colledara",
+  "zona": "Bascianella - Frazione Perelle",
+  "stato": "",
+  "prezzo": "€ 60.000",
+  "mq": "170",
+  "camere": "3",
+  "bagni": "2",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122118-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122120-2.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122131-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122135-6.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122139-7.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122145-9.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "5"
+   ],
+   [
+    "Stato conservazione",
+    "Da ristrutturare"
+   ],
+   [
+    "Stato attuale",
+    "Libero al rogito"
+   ],
+   [
+    "Posizione",
+    "Centrale"
+   ],
+   [
+    "Anno di costruzione",
+    "1970"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Terrazzo",
+    "Presente"
+   ],
+   [
+    "Box",
+    "Singolo"
+   ],
+   [
+    "Cucina",
+    "Abitabile"
+   ]
+  ]
+ },
+ {
   "url": "https://www.kiamaimmobiliare.com/i-18-vendita-casa-singola-campli-guazzano/",
   "codice": "Cod. M12",
   "titolo": "Casa singola in vendita a Campli",
@@ -2262,63 +2396,6 @@
   ]
  },
  {
-  "url": "https://www.kiamaimmobiliare.com/i-71-vendita-casa-singola-colledara-bascianella/",
-  "codice": "Cod. FB28",
-  "titolo": "Casa singola in vendita a Colledara",
-  "zona": "Bascianella - Frazione Perelle",
-  "stato": "",
-  "prezzo": "€ 69.000",
-  "mq": "170",
-  "camere": "3",
-  "bagni": "2",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122118-1.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122120-2.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122131-5.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122135-6.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122139-7.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260803122145-9.jpg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "5"
-   ],
-   [
-    "Stato conservazione",
-    "Da ristrutturare"
-   ],
-   [
-    "Stato attuale",
-    "Libero al rogito"
-   ],
-   [
-    "Posizione",
-    "Centrale"
-   ],
-   [
-    "Anno di costruzione",
-    "1970"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Terrazzo",
-    "Presente"
-   ],
-   [
-    "Box",
-    "Singolo"
-   ],
-   [
-    "Cucina",
-    "Abitabile"
-   ]
-  ]
- },
- {
   "url": "https://www.kiamaimmobiliare.com/i-105-vendita-appartamento-teramo-semicentro/",
   "codice": "Cod. A7",
   "titolo": "Appartamento in vendita a Teramo",
@@ -2498,6 +2575,161 @@
   ]
  },
  {
+  "url": "https://www.kiamaimmobiliare.com/i-75-vendita-rustico-cermignano-santa-maria/",
+  "codice": "Cod. FB17",
+  "titolo": "Rustico in vendita a Cermignano",
+  "zona": "Santa Maria",
+  "stato": "",
+  "prezzo": "€ 69.000",
+  "mq": "220",
+  "camere": "3",
+  "bagni": "1",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170932-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170928-4.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170918-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170950-11.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810171031-24.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810171027-23.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "7"
+   ],
+   [
+    "Stato conservazione",
+    "Ristrutturato"
+   ],
+   [
+    "Stato attuale",
+    "Libero al rogito"
+   ],
+   [
+    "Posizione",
+    "Isolata"
+   ],
+   [
+    "Anno di costruzione",
+    "1960"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Giardino",
+    "Privato"
+   ],
+   [
+    "Posto auto",
+    "Scoperto"
+   ],
+   [
+    "Box",
+    "Singolo"
+   ],
+   [
+    "Cucina",
+    "Abitabile"
+   ],
+   [
+    "Arredato",
+    "Parzialmente arredato"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.kiamaimmobiliare.com/i-108-vendita-casa-singola-torricella-sicura-poggio-valle/",
+  "codice": "Cod. FB33",
+  "titolo": "Casa singola in vendita a Torricella Sicura",
+  "zona": "Poggio Valle - poggio valle",
+  "stato": "",
+  "prezzo": "€ 55.000",
+  "mq": "150",
+  "camere": "2",
+  "bagni": "1",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175003-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175007-2.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175011-3.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175015-4.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175019-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175022-6.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "4"
+   ],
+   [
+    "Stato conservazione",
+    "Da ripulire"
+   ],
+   [
+    "Stato attuale",
+    "Libero al rogito"
+   ],
+   [
+    "Anno di costruzione",
+    "1970"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Balconi",
+    "Presente, 6 mq"
+   ],
+   [
+    "Cucina",
+    "Abitabile"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.kiamaimmobiliare.com/i-79-vendita-attivita-commerciale-teramo/",
+  "codice": "Cod. FB29",
+  "titolo": "Attività commerciale in vendita a Teramo",
+  "zona": "Piano Della Lenta",
+  "stato": "",
+  "prezzo": "€ 25.000",
+  "mq": "200",
+  "camere": "0",
+  "bagni": "2",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173101-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173116-7.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173125-8.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173239-23.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173043-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173050-3.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "1"
+   ],
+   [
+    "Stato conservazione",
+    "Ottimo"
+   ],
+   [
+    "Posizione",
+    "Centrale"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Arredato",
+    "Arredato"
+   ]
+  ]
+ },
+ {
   "url": "https://www.kiamaimmobiliare.com/i-7-vendita-bifamiliare-teramo-centro/",
   "codice": "Cod. M2",
   "titolo": "Bifamiliare in vendita a Teramo",
@@ -2612,47 +2844,6 @@
    [
     "Infissi",
     "legno doppio-vetro"
-   ]
-  ]
- },
- {
-  "url": "https://www.kiamaimmobiliare.com/i-79-vendita-attivita-commerciale-teramo/",
-  "codice": "Cod. FB29",
-  "titolo": "Attività commerciale in vendita a Teramo",
-  "zona": "Piano Della Lenta",
-  "stato": "",
-  "prezzo": "€ 32.000",
-  "mq": "200",
-  "camere": "0",
-  "bagni": "2",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173101-5.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173116-7.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173125-8.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173239-23.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173043-1.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260824173050-3.jpg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "1"
-   ],
-   [
-    "Stato conservazione",
-    "Ottimo"
-   ],
-   [
-    "Posizione",
-    "Centrale"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Arredato",
-    "Arredato"
    ]
   ]
  },
@@ -3703,55 +3894,6 @@
   ]
  },
  {
-  "url": "https://www.kiamaimmobiliare.com/i-108-vendita-casa-singola-torricella-sicura-poggio-valle/",
-  "codice": "Cod. FB33",
-  "titolo": "Casa singola in vendita a Torricella Sicura",
-  "zona": "Poggio Valle - poggio valle",
-  "stato": "Nuovo",
-  "prezzo": "€ 60.000",
-  "mq": "150",
-  "camere": "2",
-  "bagni": "1",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175003-1.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175007-2.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175011-3.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175015-4.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175019-5.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/11/20261108175022-6.jpg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "4"
-   ],
-   [
-    "Stato conservazione",
-    "Da ripulire"
-   ],
-   [
-    "Stato attuale",
-    "Libero al rogito"
-   ],
-   [
-    "Anno di costruzione",
-    "1970"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Balconi",
-    "Presente, 6 mq"
-   ],
-   [
-    "Cucina",
-    "Abitabile"
-   ]
-  ]
- },
- {
   "url": "https://www.kiamaimmobiliare.com/i-107-vendita-casa-singola-teramo-estrema-periferia/",
   "codice": "Cod. FB31",
   "titolo": "Casa singola in vendita a Teramo",
@@ -4070,71 +4212,6 @@
    [
     "Infissi",
     "doppio vetro PVC"
-   ]
-  ]
- },
- {
-  "url": "https://www.kiamaimmobiliare.com/i-75-vendita-rustico-cermignano-santa-maria/",
-  "codice": "Cod. FB17",
-  "titolo": "Rustico in vendita a Cermignano",
-  "zona": "Santa Maria",
-  "stato": "Nuovo",
-  "prezzo": "€ 78.000",
-  "mq": "220",
-  "camere": "3",
-  "bagni": "1",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170932-5.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170928-4.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170918-1.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810170950-11.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810171031-24.jpg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260810171027-23.jpg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "7"
-   ],
-   [
-    "Stato conservazione",
-    "Ristrutturato"
-   ],
-   [
-    "Stato attuale",
-    "Libero al rogito"
-   ],
-   [
-    "Posizione",
-    "Isolata"
-   ],
-   [
-    "Anno di costruzione",
-    "1960"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Giardino",
-    "Privato"
-   ],
-   [
-    "Posto auto",
-    "Scoperto"
-   ],
-   [
-    "Box",
-    "Singolo"
-   ],
-   [
-    "Cucina",
-    "Abitabile"
-   ],
-   [
-    "Arredato",
-    "Parzialmente arredato"
    ]
   ]
  },
