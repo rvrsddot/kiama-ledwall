@@ -1345,67 +1345,6 @@
   ]
  },
  {
-  "url": "https://www.kiamaimmobiliare.com/i-73-vendita-appartamento-giulianova/",
-  "codice": "Cod. GG26",
-  "titolo": "Appartamento in vendita a Giulianova",
-  "zona": "Viale Ercole Vincenzo Orsini, 107",
-  "stato": "",
-  "prezzo": "€ 200.000",
-  "mq": "102",
-  "camere": "1",
-  "bagni": "1",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123849-21.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123913-28.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123852-22.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123856-23.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123751-1.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/08/20260805123753-2.jpeg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "3"
-   ],
-   [
-    "Piano",
-    "Piano terra"
-   ],
-   [
-    "Stato conservazione",
-    "Buono"
-   ],
-   [
-    "Stato attuale",
-    "Dato in locazione"
-   ],
-   [
-    "Posizione",
-    "Centrale"
-   ],
-   [
-    "Anno di costruzione",
-    "1930"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Cucina",
-    "Abitabile"
-   ],
-   [
-    "Arredato",
-    "Arredato"
-   ],
-   [
-    "Infissi",
-    "doppio vetro"
-   ]
-  ]
- },
- {
   "url": "https://www.kiamaimmobiliare.com/i-70-vendita-appartamento-teramo/",
   "codice": "Cod. FRA1",
   "titolo": "Appartamento in vendita a Teramo",
@@ -3537,6 +3476,59 @@
    [
     "Locali",
     "2"
+   ]
+  ]
+ },
+ {
+  "url": "https://www.kiamaimmobiliare.com/i-124-vendita-casa-singola-teramo-semicentro/",
+  "codice": "Cod. A10",
+  "titolo": "Casa singola in vendita a Teramo",
+  "zona": "Semicentro - Via Salvatore Rubini, 1",
+  "stato": "Nuovo",
+  "prezzo": "€ 170.000",
+  "mq": "185",
+  "camere": "5",
+  "bagni": "2",
+  "foto": [
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184316-1.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184320-2.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184323-3.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184327-4.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184330-5.jpg",
+   "https://cdn3.gestim.biz/custom/04622/foto/2026/12/20261217184334-6.jpg"
+  ],
+  "caratteristiche": [
+   [
+    "Locali",
+    "6"
+   ],
+   [
+    "Piano",
+    "Su due livelli"
+   ],
+   [
+    "Stato conservazione",
+    "Da ristrutturare"
+   ],
+   [
+    "Stato attuale",
+    "Libero al rogito"
+   ],
+   [
+    "Posizione",
+    "Semicentrale"
+   ],
+   [
+    "Anno di costruzione",
+    "1961"
+   ],
+   [
+    "Riscaldamento",
+    "Autonomo"
+   ],
+   [
+    "Infissi",
+    "Legno mono vetro"
    ]
   ]
  },
